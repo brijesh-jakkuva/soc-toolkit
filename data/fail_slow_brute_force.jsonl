@@ -1,0 +1,13 @@
+# FAILURE SCENARIO: Slow brute force — stays below threshold
+# Attack: Password spray at 3 attempts per account (threshold is 5)
+# Why it fails: Detection rule requires >= 5 failures in 10 min
+# Fix: Lower threshold OR add cross-account correlation (same IP, many accounts)
+{"timestamp": "2026-06-13T08:00:00Z", "source": "AzureAD", "event_type": "signin", "user": "jsmith@contoso.com", "src_ip": "198.51.100.55", "host": "WS-SALES-014", "action": "failure", "error": "50126", "reason": "Invalid username or password"}
+{"timestamp": "2026-06-13T08:05:00Z", "source": "AzureAD", "event_type": "signin", "user": "jsmith@contoso.com", "src_ip": "198.51.100.55", "host": "WS-SALES-014", "action": "failure", "error": "50126", "reason": "Invalid username or password"}
+{"timestamp": "2026-06-13T08:10:00Z", "source": "AzureAD", "event_type": "signin", "user": "jsmith@contoso.com", "src_ip": "198.51.100.55", "host": "WS-SALES-014", "action": "failure", "error": "50126", "reason": "Invalid username or password"}
+{"timestamp": "2026-06-13T09:00:00Z", "source": "AzureAD", "event_type": "signin", "user": "mwong@contoso.com", "src_ip": "198.51.100.55", "host": "WS-OPS-003", "action": "failure", "error": "50126", "reason": "Invalid username or password"}
+{"timestamp": "2026-06-13T09:05:00Z", "source": "AzureAD", "event_type": "signin", "user": "mwong@contoso.com", "src_ip": "198.51.100.55", "host": "WS-OPS-003", "action": "failure", "error": "50126", "reason": "Invalid username or password"}
+{"timestamp": "2026-06-13T09:10:00Z", "source": "AzureAD", "event_type": "signin", "user": "mwong@contoso.com", "src_ip": "198.51.100.55", "host": "WS-OPS-003", "action": "failure", "error": "50126", "reason": "Invalid username or password"}
+{"timestamp": "2026-06-13T10:00:00Z", "source": "AzureAD", "event_type": "signin", "user": "ceo@contoso.com", "src_ip": "198.51.100.55", "host": "WS-EXEC-007", "action": "failure", "error": "50126", "reason": "Invalid username or password"}
+{"timestamp": "2026-06-13T10:05:00Z", "source": "AzureAD", "event_type": "signin", "user": "ceo@contoso.com", "src_ip": "198.51.100.55", "host": "WS-EXEC-007", "action": "failure", "error": "50126", "reason": "Invalid username or password"}
+{"timestamp": "2026-06-13T10:10:00Z", "source": "AzureAD", "event_type": "signin", "user": "ceo@contoso.com", "src_ip": "198.51.100.55", "host": "WS-EXEC-007", "action": "failure", "error": "50126", "reason": "Invalid username or password"}

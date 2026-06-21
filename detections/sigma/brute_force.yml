@@ -1,0 +1,40 @@
+# Sigma rule — vendor-neutral detection logic.
+# Sigma is the "write once, convert to any SIEM" standard. This rule is the
+# declarative twin of detect_brute_force() in soc/detection.py.
+title: Multiple Failed Sign-ins Followed by Success (Possible Account Compromise)
+id: 6f1c2a90-1b6e-4f2e-9a2a-0001soc0auth1
+status: experimental
+description: >
+  Detects five or more failed interactive/non-interactive sign-ins for a single
+  account within 10 minutes, indicative of brute force or password spraying.
+  Severity is raised when a successful sign-in for the same account follows.
+references:
+  - https://attack.mitre.org/techniques/T1110/
+author: SOC Tier 2 — interview demo
+date: 2026/06/13
+tags:
+  - attack.credential_access
+  - attack.t1110.003
+  - attack.defense_evasion
+  - attack.t1078
+logsource:
+  product: azure
+  service: signinlogs
+detection:
+  failures:
+    ResultType:
+      - 50126   # invalid username or password
+      - 50053   # account locked
+  success:
+    ResultType: 0
+  timeframe: 10m
+  condition: failures | count() by UserPrincipalName >= 5
+fields:
+  - UserPrincipalName
+  - IPAddress
+  - ResultType
+  - AppDisplayName
+falsepositives:
+  - User who forgot their password and retried many times
+  - Misconfigured service account or mail client with a stale credential
+level: medium   # escalate to high if 'success' for the same user follows

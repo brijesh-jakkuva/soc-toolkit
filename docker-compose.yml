@@ -1,0 +1,13 @@
+version: "3.9"
+services:
+  soc-toolkit:
+    build: .
+    ports:
+      - "8501:8501"
+    volumes:
+      - ./src:/app/src
+      - ./soc:/app/soc
+      - ./data:/app/data
+    environment:
+      - STREAMLIT_SERVER_HEADLESS=true
+    restart: unless-stopped

@@ -1,0 +1,37 @@
+# Sigma rule — remote service creation across hosts (PsExec-style lateral movement).
+title: Remote Service Installation (PsExec-style Lateral Movement)
+id: 6f1c2a90-1b6e-4f2e-9a2a-0004soc0net5
+status: experimental
+description: >
+  Detects creation of a Windows service consistent with PsExec/remote-exec
+  tooling (e.g. PSEXESVC) following a network logon. Multiple such events for
+  one account across hosts indicate lateral movement with valid accounts.
+references:
+  - https://attack.mitre.org/techniques/T1021/002/
+  - https://attack.mitre.org/techniques/T1570/
+author: SOC Tier 2 — interview demo
+date: 2026/06/13
+tags:
+  - attack.lateral_movement
+  - attack.t1021.002
+  - attack.t1570
+  - attack.execution
+logsource:
+  product: windows
+  service: system
+detection:
+  service_install:
+    EventID: 7045
+    ServiceName|contains:
+      - 'PSEXESVC'
+      - 'PAExec'
+    ImagePath|contains: '\Windows\'
+  condition: service_install
+fields:
+  - ServiceName
+  - ImagePath
+  - AccountName
+  - Computer
+falsepositives:
+  - Sanctioned IT use of PsExec for administration (allowlist source hosts/accounts)
+level: high

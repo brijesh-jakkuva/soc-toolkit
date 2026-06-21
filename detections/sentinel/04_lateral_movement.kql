@@ -1,0 +1,30 @@
+// =====================================================================
+// Microsoft Sentinel — Lateral movement: one account, remote logons +
+// remote service install across multiple hosts
+// Tables: SecurityEvent (4624 logon, 7045 service install) or DeviceLogonEvents
+// MITRE: T1021.002, T1570
+// =====================================================================
+let lookback = 1h;
+let hostThreshold = 2;
+// Network logons (type 3) per account across distinct hosts
+let remoteLogons =
+    SecurityEvent
+    | where TimeGenerated > ago(lookback)
+    | where EventID == 4624 and LogonType == 3
+    | summarize Hosts = make_set(Computer, 50), HostCount = dcount(Computer),
+                LogonIPs = make_set(IpAddress, 20)
+        by Account
+    | where HostCount >= hostThreshold;
+// PsExec-style service installs
+let svcInstalls =
+    SecurityEvent
+    | where TimeGenerated > ago(lookback)
+    | where EventID == 7045
+    | where ServiceName has_any ("PSEXESVC", "PAExec")
+    | summarize SvcHosts = make_set(Computer, 50), SvcCount = count()
+        by Account;
+remoteLogons
+| join kind=leftouter svcInstalls on Account
+| extend Severity = iff(isnotempty(SvcCount), "High", "Medium")
+| project Account, HostCount, Hosts, LogonIPs, SvcCount, SvcHosts, Severity
+| order by HostCount desc

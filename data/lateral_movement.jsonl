@@ -1,0 +1,8 @@
+# Scenario: compromised service account performs remote logons + service installs across hosts
+# Sources: Windows Security event log (normalised), via SIEM
+{"timestamp": "2026-06-13T13:30:00Z", "source": "WinEventLog", "event_type": "logon", "user": "svc_backup@contoso.com", "host": "FS01", "src_ip": "10.20.4.14", "logon_type": "3", "event_id": "4624", "auth": "NTLM"}
+{"timestamp": "2026-06-13T13:32:10Z", "source": "WinEventLog", "event_type": "service_install", "user": "svc_backup@contoso.com", "host": "FS01", "service_name": "PSEXESVC", "image": "C:\\Windows\\PSEXESVC.exe", "event_id": "7045"}
+{"timestamp": "2026-06-13T13:35:40Z", "source": "WinEventLog", "event_type": "logon", "user": "svc_backup@contoso.com", "host": "FS02", "src_ip": "10.20.4.14", "logon_type": "3", "event_id": "4624", "auth": "NTLM"}
+{"timestamp": "2026-06-13T13:38:02Z", "source": "WinEventLog", "event_type": "logon", "user": "svc_backup@contoso.com", "host": "DC01", "src_ip": "10.20.4.14", "logon_type": "3", "event_id": "4624", "auth": "NTLM"}
+{"timestamp": "2026-06-13T13:39:15Z", "source": "WinEventLog", "event_type": "service_install", "user": "svc_backup@contoso.com", "host": "DC01", "service_name": "PSEXESVC", "image": "C:\\Windows\\PSEXESVC.exe", "event_id": "7045"}
+{"timestamp": "2026-06-13T13:45:00Z", "source": "WinEventLog", "event_type": "logon", "user": "abrown@contoso.com", "host": "WS-OPS-009", "src_ip": "10.20.6.9", "logon_type": "2", "event_id": "4624", "auth": "Kerberos"}

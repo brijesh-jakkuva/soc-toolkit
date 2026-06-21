@@ -1,0 +1,6 @@
+# Scenario: IT admin runs encoded PowerShell for patch management (FALSE POSITIVE)
+# Source: Microsoft Defender for Endpoint (EDR)
+# Why it looks suspicious: encoded command-line, Office parent process
+# Why it's benign: signed script, admin host (WS-EXEC-007), business hours, known IT user
+{"timestamp": "2026-06-13T10:05:00Z", "source": "Defender", "event_type": "process_create", "user": "admin_jlee@contoso.com", "host": "WS-EXEC-007", "process": "powershell.exe -enc RwBlAHQALQBXAG0AaQBvADMAMgBfAFMAZQByAHYAaQBjAGUA", "parent": "mmc.exe", "verdict": "signed", "threat": "none", "sha256": "a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0c1d2e3f4a5b6c7d8e9f0a1b2", "signature": "Microsoft Windows", "action": "allowed"}
+{"timestamp": "2026-06-13T10:05:30Z", "source": "Defender", "event_type": "alert", "user": "admin_jlee@contoso.com", "host": "WS-EXEC-007", "process": "powershell.exe", "verdict": "signed", "threat": "none", "action": "alerted", "signature": "Microsoft Windows"}

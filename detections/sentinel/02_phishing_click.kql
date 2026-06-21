@@ -1,0 +1,25 @@
+// =====================================================================
+// Microsoft Sentinel — Phishing email delivered AND URL clicked
+// Tables: EmailEvents + UrlClickEvents (Defender for Office 365 / MDO)
+// MITRE: T1566.002
+// =====================================================================
+let lookback = 24h;
+let badMail =
+    EmailEvents
+    | where TimeGenerated > ago(lookback)
+    | where ThreatTypes has_any ("Phish", "Malware")
+         or PhishFilterVerdict in ("Phish", "Malicious")
+    | project NetworkMessageId, RecipientEmailAddress, SenderFromAddress,
+              Subject, MailTime = TimeGenerated;
+let clicks =
+    UrlClickEvents
+    | where TimeGenerated > ago(lookback)
+    | where ActionType == "ClickAllowed"        // user proceeded past the warning
+    | project NetworkMessageId, Url, AccountUpn, ClickTime = TimeGenerated;
+badMail
+| join kind=inner clicks on NetworkMessageId
+| project RecipientEmailAddress, SenderFromAddress, Subject, Url,
+          MailTime, ClickTime,
+          MinutesToClick = datetime_diff('minute', ClickTime, MailTime)
+| extend Severity = "High"
+| order by ClickTime desc

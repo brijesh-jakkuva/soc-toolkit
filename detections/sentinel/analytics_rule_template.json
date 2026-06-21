@@ -1,0 +1,44 @@
+{
+  "_comment": "Microsoft Sentinel Scheduled Analytics Rule — ARM-style template. Shows how the brute-force KQL above is operationalised: schedule, threshold, entity mapping, MITRE tactic, and incident grouping. This is what 'tune SIEM rules and correlation logic' looks like in Azure.",
+  "kind": "Scheduled",
+  "properties": {
+    "displayName": "Brute force followed by successful sign-in",
+    "description": "5+ failed Entra ID sign-ins for an account within 10 minutes, escalated when a success follows. Maps to T1110.003 / T1078.",
+    "severity": "High",
+    "enabled": true,
+    "query": "// paste contents of 01_brute_force.kql here",
+    "queryFrequency": "PT10M",
+    "queryPeriod": "PT1H",
+    "triggerOperator": "GreaterThan",
+    "triggerThreshold": 0,
+    "suppressionDuration": "PT1H",
+    "suppressionEnabled": false,
+    "tactics": ["CredentialAccess", "DefenseEvasion"],
+    "techniques": ["T1110", "T1078"],
+    "entityMappings": [
+      {
+        "entityType": "Account",
+        "fieldMappings": [
+          { "identifier": "FullName", "columnName": "UserPrincipalName" }
+        ]
+      },
+      {
+        "entityType": "IP",
+        "fieldMappings": [
+          { "identifier": "Address", "columnName": "SuccessIP" }
+        ]
+      }
+    ],
+    "incidentConfiguration": {
+      "createIncident": true,
+      "groupingConfiguration": {
+        "enabled": true,
+        "reopenClosedIncident": false,
+        "lookbackDuration": "PT5H",
+        "matchingMethod": "Selected",
+        "groupByEntities": ["Account"]
+      }
+    },
+    "eventGroupingSettings": { "aggregationKind": "SingleAlert" }
+  }
+}

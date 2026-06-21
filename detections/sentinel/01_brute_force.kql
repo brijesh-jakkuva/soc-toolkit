@@ -1,0 +1,32 @@
+// =====================================================================
+// Microsoft Sentinel — Brute force / password spray followed by success
+// Table: SigninLogs (Entra ID)   MITRE: T1110.003, T1078
+// Use as a Scheduled analytics rule (run every 10m, lookback 1h).
+// =====================================================================
+let timeframe = 1h;
+let failureThreshold = 5;
+// Step 1: count failed sign-ins per user/IP in short windows
+let failures =
+    SigninLogs
+    | where TimeGenerated > ago(timeframe)
+    | where ResultType in ("50126", "50053", "50055")   // bad password / locked / expired
+    | summarize FailedCount = count(),
+                FailIPs = make_set(IPAddress, 10),
+                FirstFail = min(TimeGenerated),
+                LastFail  = max(TimeGenerated)
+        by UserPrincipalName
+    | where FailedCount >= failureThreshold;
+// Step 2: did the same user later succeed?
+let successes =
+    SigninLogs
+    | where TimeGenerated > ago(timeframe)
+    | where ResultType == 0
+    | summarize SuccessTime = min(TimeGenerated),
+                SuccessIP = any(IPAddress) by UserPrincipalName;
+failures
+| join kind=leftouter successes on UserPrincipalName
+| extend SucceededAfter = iff(isnotempty(SuccessTime) and SuccessTime > FirstFail, true, false)
+| extend Severity = iff(SucceededAfter, "High", "Medium")
+| project UserPrincipalName, FailedCount, FailIPs, FirstFail, LastFail,
+          SucceededAfter, SuccessTime, SuccessIP, Severity
+| order by FailedCount desc

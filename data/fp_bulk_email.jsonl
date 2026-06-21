@@ -1,0 +1,7 @@
+# Scenario: HR sends bulk email with attachment to all staff (FALSE POSITIVE)
+# Source: Defender for Office 365
+# Why it looks suspicious: mass email with attachment, external-looking sender
+# Why it's benign: internal sender, clean SPF/DKIM, no malicious URL, known HR process
+{"timestamp": "2026-06-13T10:30:00Z", "source": "DefenderO365", "event_type": "email", "user": "all-staff@contoso.com", "recipient": "all-staff@contoso.com", "sender": "hr@contoso.com", "subject": "Important: Updated Employee Handbook — Action Required", "verdict": "clean", "url": "", "attachment": "Employee_Handbook_2026.pdf", "spf": "pass", "dkim": "pass", "dmarc": "pass", "host": "WS-HR-001", "recipients_count": 150}
+{"timestamp": "2026-06-13T10:30:01Z", "source": "DefenderO365", "event_type": "email", "user": "jsmith@contoso.com", "recipient": "jsmith@contoso.com", "sender": "hr@contoso.com", "subject": "Important: Updated Employee Handbook — Action Required", "verdict": "clean", "url": "", "attachment": "Employee_Handbook_2026.pdf", "spf": "pass", "dkim": "pass", "dmarc": "pass", "host": "WS-SALES-014", "recipients_count": 1}
+{"timestamp": "2026-06-13T10:30:02Z", "source": "DefenderO365", "event_type": "email", "user": "ceo@contoso.com", "recipient": "ceo@contoso.com", "sender": "hr@contoso.com", "subject": "Important: Updated Employee Handbook — Action Required", "verdict": "clean", "url": "", "attachment": "Employee_Handbook_2026.pdf", "spf": "pass", "dkim": "pass", "dmarc": "pass", "host": "WS-EXEC-007", "recipients_count": 1}

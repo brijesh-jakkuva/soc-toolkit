@@ -1,0 +1,9 @@
+# FAILURE SCENARIO: Encrypted C2 over legitimate cloud service
+# Attack: C2 traffic tunneled through legitimate HTTPS to cloud CDN (e.g., Azure Front Door)
+# Why it fails: Destination IP is a known-good CDN, no beaconing pattern (irregular intervals)
+# Fix: Add DNS query analysis, SNI inspection, or domain reputation scoring
+{"timestamp": "2026-06-13T12:00:00Z", "source": "Firewall", "event_type": "netflow", "host": "WS-SALES-014", "src_ip": "10.20.4.14", "dst_ip": "13.107.42.14", "dst_port": 443, "bytes": 1024, "action": "allowed"}
+{"timestamp": "2026-06-13T12:07:00Z", "source": "Firewall", "event_type": "netflow", "host": "WS-SALES-014", "src_ip": "10.20.4.14", "dst_ip": "13.107.42.14", "dst_port": 443, "bytes": 2048, "action": "allowed"}
+{"timestamp": "2026-06-13T12:19:00Z", "source": "Firewall", "event_type": "netflow", "host": "WS-SALES-014", "src_ip": "10.20.4.14", "dst_ip": "13.107.42.14", "dst_port": 443, "bytes": 512, "action": "allowed"}
+{"timestamp": "2026-06-13T12:35:00Z", "source": "Firewall", "event_type": "netflow", "host": "WS-SALES-014", "src_ip": "10.20.4.14", "dst_ip": "13.107.42.14", "dst_port": 443, "bytes": 4096, "action": "allowed"}
+{"timestamp": "2026-06-13T12:52:00Z", "source": "Firewall", "event_type": "netflow", "host": "WS-SALES-014", "src_ip": "10.20.4.14", "dst_ip": "13.107.42.14", "dst_port": 443, "bytes": 768, "action": "allowed"}

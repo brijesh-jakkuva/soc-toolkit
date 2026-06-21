@@ -1,0 +1,10 @@
+# Scenario: Executive connects from unusual geo via VPN after travel (FALSE POSITIVE)
+# Source: Azure AD / Entra ID sign-in logs
+# Why it looks suspicious: multiple failed logins then success from unusual IP
+# Why it's benign: VPN egress, cached creds on stale devices, known travel pattern
+{"timestamp": "2026-06-13T07:58:00Z", "source": "AzureAD", "event_type": "signin", "user": "ceo@contoso.com", "src_ip": "185.220.101.45", "host": "WS-EXEC-007", "action": "failure", "error": "50126", "reason": "Invalid username or password", "location": "Frankfurt, DE", "device": "iPhone-CEO"}
+{"timestamp": "2026-06-13T07:58:30Z", "source": "AzureAD", "event_type": "signin", "user": "ceo@contoso.com", "src_ip": "185.220.101.45", "host": "WS-EXEC-007", "action": "failure", "error": "50126", "reason": "Invalid username or password", "location": "Frankfurt, DE", "device": "iPad-CEO"}
+{"timestamp": "2026-06-13T07:59:00Z", "source": "AzureAD", "event_type": "signin", "user": "ceo@contoso.com", "src_ip": "185.220.101.45", "host": "WS-EXEC-007", "action": "failure", "error": "50126", "reason": "Invalid username or password", "location": "Frankfurt, DE", "device": "MacBook-CEO"}
+{"timestamp": "2026-06-13T07:59:30Z", "source": "AzureAD", "event_type": "signin", "user": "ceo@contoso.com", "src_ip": "185.220.101.45", "host": "WS-EXEC-007", "action": "failure", "error": "50126", "reason": "Invalid username or password", "location": "Frankfurt, DE", "device": "iPhone-CEO"}
+{"timestamp": "2026-06-13T08:00:00Z", "source": "AzureAD", "event_type": "signin", "user": "ceo@contoso.com", "src_ip": "185.220.101.45", "host": "WS-EXEC-007", "action": "failure", "error": "50126", "reason": "Invalid username or password", "location": "Frankfurt, DE", "device": "iPad-CEO"}
+{"timestamp": "2026-06-13T08:01:00Z", "source": "AzureAD", "event_type": "signin", "user": "ceo@contoso.com", "src_ip": "185.220.101.45", "host": "WS-EXEC-007", "action": "success", "mfa": "satisfied", "reason": "Authentication succeeded", "location": "Frankfurt, DE", "device": "MacBook-CEO", "vpn": "corporate-vpn"}

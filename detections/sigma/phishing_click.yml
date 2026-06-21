@@ -1,0 +1,36 @@
+# Sigma rule — phishing email delivered AND link clicked.
+title: Phishing Email Link Clicked by User
+id: 6f1c2a90-1b6e-4f2e-9a2a-0002soc0mail2
+status: experimental
+description: >
+  A message scored as phish/malicious by mail security was delivered, and the
+  recipient subsequently requested the embedded URL via the web proxy. The
+  click materially raises the risk of credential compromise.
+references:
+  - https://attack.mitre.org/techniques/T1566/002/
+author: SOC Tier 2 — interview demo
+date: 2026/06/13
+tags:
+  - attack.initial_access
+  - attack.t1566.002
+logsource:
+  category: email
+  product: microsoft365
+detection:
+  mail_verdict:
+    Verdict:
+      - phish
+      - malicious
+      - suspicious
+  proxy_click:
+    EventType: url_click
+  condition: mail_verdict and proxy_click
+fields:
+  - RecipientEmailAddress
+  - SenderFromAddress
+  - Url
+  - Verdict
+falsepositives:
+  - Security-awareness phishing simulation campaigns (allowlist the platform)
+  - Analyst detonating the URL in a sandbox from a corporate IP
+level: high

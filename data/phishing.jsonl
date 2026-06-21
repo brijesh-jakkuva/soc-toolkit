@@ -1,0 +1,7 @@
+# Scenario: phishing email delivered to an exec, link clicked (credential harvesting)
+# Sources: Defender for Office 365 (email), proxy/url_click logs
+{"timestamp": "2026-06-13T09:14:00Z", "source": "DefenderO365", "event_type": "email", "user": "ceo@contoso.com", "recipient": "ceo@contoso.com", "sender": "it-support@contoso-secure.com", "subject": "Action required: verify your mailbox", "verdict": "phish", "url": "http://malicious-login.com/verify", "host": "WS-EXEC-007"}
+{"timestamp": "2026-06-13T09:15:30Z", "source": "DefenderO365", "event_type": "email", "user": "afarah@contoso.com", "recipient": "afarah@contoso.com", "sender": "newsletter@marketing.example", "subject": "June promotions", "verdict": "clean", "url": "http://marketing.example/promo", "host": "WS-MKT-002"}
+{"timestamp": "2026-06-13T09:21:12Z", "source": "Proxy", "event_type": "url_click", "user": "ceo@contoso.com", "src_ip": "10.20.4.7", "host": "WS-EXEC-007", "url": "http://malicious-login.com/verify", "action": "allowed", "category": "uncategorized"}
+{"timestamp": "2026-06-13T09:21:45Z", "source": "Proxy", "event_type": "proxy", "user": "ceo@contoso.com", "src_ip": "10.20.4.7", "host": "WS-EXEC-007", "url": "http://malicious-login.com/submit", "dst_ip": "45.137.21.9", "action": "allowed"}
+{"timestamp": "2026-06-13T09:40:00Z", "source": "DefenderO365", "event_type": "email", "user": "hr@contoso.com", "recipient": "hr@contoso.com", "sender": "careers@partner.example", "subject": "Resume attached", "verdict": "clean", "url": "", "host": "WS-HR-001"}

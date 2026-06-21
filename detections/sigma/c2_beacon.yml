@@ -1,0 +1,43 @@
+# Sigma rule — encoded PowerShell execution (host-based C2 precursor).
+title: Suspicious Encoded PowerShell Execution
+id: 6f1c2a90-1b6e-4f2e-9a2a-0003soc0edr3
+status: experimental
+description: >
+  Detects PowerShell launched with an encoded command, frequently by an Office
+  application parent process — a common malware execution and C2 staging pattern.
+  Pair with the Sentinel beaconing query (network-based) for full coverage.
+references:
+  - https://attack.mitre.org/techniques/T1059/001/
+  - https://attack.mitre.org/techniques/T1071/001/
+author: SOC Tier 2 — interview demo
+date: 2026/06/13
+tags:
+  - attack.execution
+  - attack.t1059.001
+  - attack.command_and_control
+  - attack.t1071.001
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_img:
+    Image|endswith: '\powershell.exe'
+  selection_flags:
+    CommandLine|contains:
+      - ' -enc '
+      - ' -EncodedCommand '
+      - ' -e '
+  selection_parent:
+    ParentImage|endswith:
+      - '\winword.exe'
+      - '\excel.exe'
+      - '\outlook.exe'
+  condition: selection_img and selection_flags and selection_parent
+fields:
+  - CommandLine
+  - ParentImage
+  - User
+  - Computer
+falsepositives:
+  - Legitimate admin automation that base64-encodes commands (rare; allowlist)
+level: high

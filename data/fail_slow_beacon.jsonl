@@ -1,0 +1,10 @@
+# FAILURE SCENARIO: Slow C2 beaconing — jitter too high for detection
+# Attack: C2 beaconing with 40% jitter (detection threshold is 15%)
+# Why it fails: Jitter ratio exceeds the 15% threshold in detect_malware_c2
+# Fix: Lower jitter threshold OR add statistical anomaly detection
+{"timestamp": "2026-06-13T11:00:00Z", "source": "Firewall", "event_type": "netflow", "host": "WS-SALES-014", "src_ip": "10.20.4.14", "dst_ip": "45.137.21.9", "dst_port": 443, "bytes": 512, "action": "allowed"}
+{"timestamp": "2026-06-13T11:01:30Z", "source": "Firewall", "event_type": "netflow", "host": "WS-SALES-014", "src_ip": "10.20.4.14", "dst_ip": "45.137.21.9", "dst_port": 443, "bytes": 480, "action": "allowed"}
+{"timestamp": "2026-06-13T11:03:45Z", "source": "Firewall", "event_type": "netflow", "host": "WS-SALES-014", "src_ip": "10.20.4.14", "dst_ip": "45.137.21.9", "dst_port": 443, "bytes": 520, "action": "allowed"}
+{"timestamp": "2026-06-13T11:05:00Z", "source": "Firewall", "event_type": "netflow", "host": "WS-SALES-014", "src_ip": "10.20.4.14", "dst_ip": "45.137.21.9", "dst_port": 443, "bytes": 495, "action": "allowed"}
+{"timestamp": "2026-06-13T11:07:30Z", "source": "Firewall", "event_type": "netflow", "host": "WS-SALES-014", "src_ip": "10.20.4.14", "dst_ip": "45.137.21.9", "dst_port": 443, "bytes": 510, "action": "allowed"}
+{"timestamp": "2026-06-13T11:09:00Z", "source": "Firewall", "event_type": "netflow", "host": "WS-SALES-014", "src_ip": "10.20.4.14", "dst_ip": "45.137.21.9", "dst_port": 443, "bytes": 505, "action": "allowed"}

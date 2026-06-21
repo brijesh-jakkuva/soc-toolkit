@@ -1,0 +1,7 @@
+# Scenario: IT admin creates scheduled task for backup maintenance (FALSE POSITIVE)
+# Source: Windows Security event log
+# Why it looks suspicious: service install, admin account, remote logon
+# Why it's benign: single host, signed tool, known IT admin, business hours
+{"timestamp": "2026-06-13T14:00:00Z", "source": "WinEventLog", "event_type": "logon", "user": "admin_jlee@contoso.com", "host": "FS01", "src_ip": "10.20.1.10", "logon_type": "3", "event_id": "4624", "auth": "Kerberos"}
+{"timestamp": "2026-06-13T14:02:00Z", "source": "WinEventLog", "event_type": "service_install", "user": "admin_jlee@contoso.com", "host": "FS01", "service_name": "BackupSvc", "image": "C:\\Windows\\System32\\svchost.exe -k LocalServiceNetworkRestricted", "event_id": "7045", "signature": "Microsoft Windows"}
+{"timestamp": "2026-06-13T14:05:00Z", "source": "WinEventLog", "event_type": "logon", "user": "admin_jlee@contoso.com", "host": "FS01", "src_ip": "10.20.1.10", "logon_type": "3", "event_id": "4624", "auth": "Kerberos"}
